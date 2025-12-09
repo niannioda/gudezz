@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="profile.jpeg" />
+  <title>Portfolio - Viens Josshua Gudes</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    .blue { color: #007bff; }
+    .bg-blue-custom { background-color: #007bff; }
+    .soft-glow { box-shadow: 0 0 15px rgba(0, 123, 255, 0.4); }
+    .fade-in { opacity: 0; transform: translateY(20px); animation: fadeIn 1s forwards; }
+    @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+
+<body class="bg-gray-900 text-white font-sans">
+
+  <!-- NAVBAR -->
+  <header class="fixed w-full z-50 bg-white bg-opacity-95 border-b border-gray-300">
+    <nav class="container mx-auto flex justify-between items-center py-4 px-6">
+      <div class="text-2xl font-bold text-gray-900">
+        Portfolio<span class="text-blue-500"> Viens Josshua Gudes</span>
+      </div>
+      <ul class="hidden md:flex space-x-6 text-gray-900">
+        <li><a href="#home" class="hover:text-blue-500">Home</a></li>
+        <li><a href="#about" class="hover:text-blue-500">About</a></li>
+        <li><a href="#services" class="hover:text-blue-500">Services</a></li>
+        <li><a href="#resume" class="hover:text-blue-500">Resume</a></li>
+        <li><a href="#portfolio" class="hover:text-blue-500">Projects</a></li>
+        <li><a href="#contact" class="hover:text-blue-500">Contact</a></li>
+      </ul>
+      <div class="md:hidden">
+        <button id="menu-btn"><i class="fas fa-bars text-2xl text-gray-900"></i></button>
+      </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-gray-800 text-center p-4 border-t border-gray-700">
+      <a href="#home" class="block py-2 hover:text-blue-500">Home</a>
+      <a href="#about" class="block py-2 hover:text-blue-500">About</a>
+      <a href="#services" class="block py-2 hover:text-blue-500">Services</a>
+      <a href="#resume" class="block py-2 hover:text-blue-500">Resume</a>
+      <a href="#portfolio" class="block py-2 hover:text-blue-500">Projects</a>
+      <a href="#contact" class="block py-2 hover:text-blue-500">Contact</a>
+    </div>
+  </header>
+
+  <script>
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    menuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+  </script>
+
+  <!-- HERO -->
+  <section id="home" class="relative w-full h-screen flex flex-col md:flex-row items-center justify-center">
+    <div class="absolute inset-0 pointer-events-none" 
+         style="background-image: url('pic1.jpg'); background-size: cover; background-position: center;"></div>
+
+    <div class="relative z-10 px-6 md:px-24 md:w-1/2">
+      <h1 class="text-5xl md:text-6xl font-extrabold text-blue-900 leading-tight">
+        Hi There,<br>
+        I'm <span class="text-orange-500">Viens Joshua Gudes</span>
+      </h1> 
+      <p class="text-2xl md:text-3xl font-medium text-white mt-6">
+        I am Into <span id="typing" class="text-blue-600 font-extrabold"></span>
+      </p>
+    </div>
+
+    <div class="relative z-10 md:w-1/2 flex justify-center mt-10 md:mt-0">
+      <img src="profile.jpg" alt="Profile" class="w-72 h-72 object-cover rounded-full shadow-xl border-4 border-blue-600 bg-white" />
+    </div>
+  </section>
+
+  <script>
+    const words = ["System Designer", "Arduino", "Designer", "Tester"];
+    let i = 0, j = 0, isDeleting = false;
+    function type() {
+      let current = words[i];
+      if(!isDeleting){ j++; if(j>current.length){ isDeleting=true; setTimeout(type,1000); return; } }
+      else { j--; if(j===0){ isDeleting=false; i=(i+1)%words.length; } }
+      document.getElementById("typing").textContent = current.substring(0,j);
+      setTimeout(type, isDeleting ? 70 : 120);
+    }
+    type();
+  </script>
+
+  <!-- ABOUT -->
+<!-- ABOUT -->
+<section id="about" class="py-32 bg-gray-800">
+  <div class="container mx-auto px-6">
+    <h2 class="text-4xl font-bold text-blue-500 text-center mb-12">About Me</h2>
+    <div class="flex flex-col md:flex-row items-center gap-12">
+
+      <!-- Scrolling Image Slider -->
+      <div class="w-full md:w-1/2 overflow-hidden rounded-lg relative h-64">
+        <div class="flex animate-scroll h-full" id="sliderTrack">
+          <img src="pic1.jpg" class="w-full object-cover rounded-lg flex-shrink-0">
+          <img src="pic2.jpg" class="w-full object-cover rounded-lg flex-shrink-0">
+          <img src="pic4.jpg" class="w-full object-cover rounded-lg flex-shrink-0">
+          <img src="pic1.jpg" class="w-full object-cover rounded-lg flex-shrink-0">
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="md:w-1/2 space-y-6">
+        <h3 class="text-3xl font-semibold text-white">Who Am I?</h3>
+        <p class="text-gray-300 leading-relaxed">I am an Information Systems graduate with a strong passion for web development and design. 
+          I create modern, responsive, and user-focused websites that blend functionality with clean visual style. With a growing skill set and a drive to keep learning,
+           I aim to build digital experiences that are both meaningful and efficient.</p>
+        <ul class="space-y-3">
+          <li class="flex items-center text-gray-300"><i class="fas fa-check-circle text-blue-500 mr-3"></i> Database Management</li>
+          <li class="flex items-center text-gray-300"><i class="fas fa-check-circle text-blue-500 mr-3"></i> Web Development</li>
+          <li class="flex items-center text-gray-300"><i class="fas fa-check-circle text-blue-500 mr-3"></i> Mobile Development</li>
+          <li class="flex items-center text-gray-300"><i class="fas fa-check-circle text-blue-500 mr-3"></i> UI/UX Design</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .animate-scroll {
+    display: flex;
+    width: 200%;
+    animation: scroll 15s linear infinite;
+  }
+
+  .animate-scroll img {
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
+
+  <!-- SERVICES -->
+  <section id="services" class="py-32 container mx-auto px-6">
+    <h2 class="text-4xl font-bold text-blue-500 text-center mb-12">My Services</h2>
+    <div class="grid md:grid-cols-3 gap-10">
+      <div class="bg-gray-800 rounded-xl p-12 soft-glow text-center hover:bg-gray-700">
+        <i class="fas fa-database fa-4x text-blue-500 mb-4 animate-bounce"></i>
+        <h3 class="text-2xl font-semibold text-white">Database Management</h3>
+        <p class="text-gray-300 mt-2">Efficient database structures.</p>
+      </div>
+      <div class="bg-gray-800 rounded-xl p-12 soft-glow text-center hover:bg-gray-700">
+        <i class="fas fa-code fa-4x text-blue-500 mb-4 animate-bounce"></i>
+        <h3 class="text-2xl font-semibold text-white">Web Development</h3>
+        <p class="text-gray-300 mt-2">Modern & responsive sites.</p>
+      </div>
+      <div class="bg-gray-800 rounded-xl p-12 soft-glow text-center hover:bg-gray-700">
+        <i class="fas fa-mobile-alt fa-4x text-blue-500 mb-4 animate-bounce"></i>
+        <h3 class="text-2xl font-semibold text-white">Mobile Apps</h3>
+        <p class="text-gray-300 mt-2">Clean UI/UX designs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume" class="py-32 bg-gray-900">
+    <div class="container mx-auto px-6">
+      <h2 class="text-4xl font-bold text-blue-500 text-center mb-12">Resume</h2>
+      <div class="grid md:grid-cols-2 gap-12">
+        <div class="bg-gray-800 p-10 rounded-xl soft-glow">
+          <h3 class="text-2xl font-bold text-white mb-6"><i class="fas fa-briefcase text-blue-500 mr-3"></i>Education</h3>
+          <p class="text-gray-300"><span class="font-bold text-white">College</span><br>Inabanga College of Arts and Sciences</p>
+          <p class="text-gray-300"><span class="font-bold text-white">High School</span><br>St. Paul's Academy</p>
+          <p class="text-gray-300"><span class="font-bold text-white">Elementary</span><br>Inabanga South Central Elementary School</p>
+        </div>
+        <div class="bg-gray-800 p-10 rounded-xl soft-glow">
+          <h3 class="text-2xl font-bold text-white mb-6"><i class="fas fa-briefcase text-blue-500 mr-3"></i>Experience</h3>
+          <p class="text-gray-300"><span class="font-bold text-white">System Designer</span><br>Created system designs and automation systems.</p>
+          <p class="text-gray-300"><span class="font-bold text-white">Web Developer</span><br>Developed modern UI websites.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="py-32 bg-gray-800">
+    <div class="container mx-auto px-6">
+      <h2 class="text-4xl font-bold text-blue-500 text-center mb-12">My Projects</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-gray-700 rounded-xl soft-glow p-12 text-center hover:bg-gray-600">
+          <i class="fas fa-microchip fa-4x text-blue-500 mb-4 animate-bounce"></i>
+          <h3 class="text-xl font-semibold text-white">Website Interface Design</h3>
+          <p class="text-gray-300 mt-2">Designed clean and responsive web layouts.</p>
+        </div>
+        <div class="bg-gray-700 rounded-xl soft-glow p-12 text-center hover:bg-gray-600">
+          <i class="fas fa-folder-open fa-4x text-blue-500 mb-4 animate-bounce"></i>
+          <h3 class="text-xl font-semibold text-white">Portfolio Management</h3>
+          <p class="text-gray-300 mt-2">Project management system.</p>
+        </div>
+        <div class="bg-gray-700 rounded-xl soft-glow p-12 text-center hover:bg-gray-600">
+          <i class="fas fa-lightbulb fa-4x text-blue-500 mb-4 animate-bounce"></i>
+          <h3 class="text-xl font-semibold text-white">Home Automation</h3>
+          <p class="text-gray-300 mt-2">IoT smart home project.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-32 container mx-auto px-6">
+    <h2 class="text-4xl font-bold text-blue-500 text-center mb-12">Contact Me</h2>
+    <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12">
+      <form class="bg-gray-800 p-8 rounded-xl soft-glow space-y-4">
+        <input type="text" placeholder="Full Name" class="w-full p-3 bg-gray-700 rounded-lg">
+        <input type="email" placeholder="Email Address" class="w-full p-3 bg-gray-700 rounded-lg">
+        <textarea rows="5" placeholder="Message" class="w-full p-3 bg-gray-700 rounded-lg"></textarea>
+        <button class="w-full bg-blue-custom py-3 rounded-lg soft-glow hover:bg-blue-600 transition">Send Message</button>
+      </form>
+
+      <div class="bg-gray-800 p-8 rounded-xl soft-glow text-gray-100 space-y-6">
+        <h3 class="text-2xl font-semibold mb-4">Contact Information</h3>
+        <p><span class="font-semibold">Email:</span> joshuagudez00@gmail.com</p>
+        <p><span class="font-semibold">Phone:</span> 09077768906</p>
+        <p><span class="font-semibold">Location:</span> Saa, Inabanga, Bohol - Purok 6</p>
+
+        <h3 class="text-2xl font-semibold mt-6 mb-4">Connect With Me</h3>
+        <div class="flex space-x-4">
+          <a href="https://www.facebook.com/joshua.gudes" class="text-blue-500 hover:text-blue-300"><i class="fab fa-facebook fa-2x"></i></a>
+          <a href="mailto:qrcode_drive.google.com.png" class="text-blue-500 hover:text-blue-300"><i class="fas fa-envelope fa-2x"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+<footer class="bg-white border-t border-gray-300 py-8 mt-20">
+  <div class="container mx-auto px-6 text-center space-y-4">
+    <p class="text-gray-700 text-sm">© 2025 Joshua Gudes • All rights reserved.</p>
+    <div class="flex justify-center space-x-4 mt-2">
+      <a href="https://www.facebook.com/joshua.gudes" target="_blank" class="text-blue-600 hover:text-blue-400">
+        <i class="fab fa-facebook fa-lg"></i>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
